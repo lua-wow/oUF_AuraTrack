@@ -166,7 +166,6 @@ oUF.auras = {
         [197268] = "raid", -- Ray of Hope (PvP)
         [213610] = "raid", -- Holy Ward (PvP)
         [41635]  = "heal", -- Prayer of Mending
-        [193065] = "heal", -- Protective Light
 
         -- Shadow
         [586]    = "defensive", -- Fade

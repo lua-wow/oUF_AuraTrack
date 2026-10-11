@@ -17,7 +17,7 @@ local auras = {
         [9884]	= "raid", -- Mark of the Wild (Rank 6)
         [9885]	= "raid", -- Mark of the Wild (Rank 7)
         [26990]	= "raid", -- Mark of the Wild (Rank 8)
-        
+
         [21849]	= "raid", -- Gift of the Wild (Rank 1)
         [21850]	= "raid", -- Gift of the Wild (Rank 2)
         [26991]	= "raid", -- Gift of the Wild (Rank 3)
@@ -58,7 +58,7 @@ local auras = {
         [26980]	= "heal", -- Regrowth (Rank 10)
 
         [29166]	= "buff", -- Innervate
-        
+
         [33763]	= "heal", -- Lifebloom (Rank 1)
         [48450]	= "heal", -- Lifebloom (Rank 2)
         [48451]	= "heal", -- Lifebloom (Rank 3)
@@ -212,7 +212,7 @@ local auras = {
         [25218]	= "raid", -- Power Word: Shield (Rank 12)
         [48065]	= "raid", -- Power Word: Shield (Rank 13)
         [48066]	= "raid", -- Power Word: Shield (Rank 14)
-        
+
         [139]	= "raid", -- Renew (Rank 1)
         [6074]	= "raid", -- Renew (Rank 2)
         [6075]	= "raid", -- Renew (Rank 3)
@@ -234,7 +234,7 @@ local auras = {
         [32594]	= "heal", -- Earth Shield (Rank 3)
 
         [30708]	= "raid", -- Totem of Wrath (Rank 1)
-        
+
         [29203]	= "heal", -- Healing Way
 
         [16237]	= "buff", -- Ancestral Fortitude
@@ -344,14 +344,14 @@ local sod = {
     }
 }
 
-for class, data in next, sod do
-    if not auras[class] then
-        auras[class] = {}
+for className, data in next, sod do
+    if not auras[className] then
+        auras[className] = {}
     end
 
     for spellID, value in next, data do
-        if not auras[class][spellID] then
-            auras[class][spellID] = value
+        if not auras[className][spellID] then
+            auras[className][spellID] = value
         end
     end
 end

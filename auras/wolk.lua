@@ -21,7 +21,7 @@ oUF.auras = {
         [9885]	= "raid", -- Mark of the Wild (Rank 7)
         [26990]	= "raid", -- Mark of the Wild (Rank 8)
         [48469]	= "raid", -- Mark of the Wild (Rank 9)
-        
+
         [21849]	= "raid", -- Gift of the Wild (Rank 1)
         [21850]	= "raid", -- Gift of the Wild (Rank 2)
         [26991]	= "raid", -- Gift of the Wild (Rank 3)
@@ -66,7 +66,7 @@ oUF.auras = {
         [48443]	= "heal", -- Regrowth (Rank 12)
 
         [29166]	= "buff", -- Innervate
-        
+
         [33763]	= "heal", -- Lifebloom (Rank 1)
         [48450]	= "heal", -- Lifebloom (Rank 2)
         [48451]	= "heal", -- Lifebloom (Rank 3)
@@ -220,7 +220,7 @@ oUF.auras = {
         [25218]	= "heal", -- Power Word: Shield (Rank 12)
         [48065]	= "heal", -- Power Word: Shield (Rank 13)
         [48066]	= "heal", -- Power Word: Shield (Rank 14)
-        
+
         [139]	= "heal", -- Renew (Rank 1)
         [6074]	= "heal", -- Renew (Rank 2)
         [6075]	= "heal", -- Renew (Rank 3)
@@ -242,7 +242,7 @@ oUF.auras = {
         [32594]	= "heal", -- Earth Shield (Rank 3)
 
         [30708]	= "raid", -- Totem of Wrath (Rank 1)
-        
+
         [29203]	= "heal", -- Healing Way
 
         [16237]	= "buff", -- Ancestral Fortitude

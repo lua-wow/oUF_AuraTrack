@@ -16,7 +16,7 @@
 	.onlyShowPlayer - Shows only auras created by player/vehicle (boolean)
 
 	### Spell Categories
-	
+
 	"heal"		-- display heals casted by the player only, like 'Renew', 'Regrowth', etc.
 	"buff"		-- display auras casted by the player only, like 'Power Infustion'.
 	"raid"		-- display auras casted by any unit which affects other units, like 'Power Word: Barrier', 'Pain Supression', 'Life Cocoon', etc.
@@ -56,23 +56,23 @@ local function CreateButton(element, index)
 	if button.CreateBackdrop then
 		button:CreateBackdrop()
 	end
-	
+
 	local cd = CreateFrame("Cooldown", "$parentCooldown", button, "CooldownFrameTemplate")
 	cd:SetAllPoints()
 	cd:SetReverse(true)
 	cd:SetHideCountdownNumbers(true)
-	
+
 	local icon = button:CreateTexture(nil, "ARTWORK")
 	icon:SetAllPoints()
 	icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-	
+
 	local countFrame = CreateFrame("Frame", nil, button)
 	countFrame:SetAllPoints(button)
 	countFrame:SetFrameLevel(cd:GetFrameLevel() + 1)
-	
+
 	local count = countFrame:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
 	count:SetPoint("BOTTOMRIGHT", countFrame, "BOTTOMRIGHT", -1, 0)
-	
+
 	button.Cooldown = cd
 	button.Icon = icon
 	button.Count = count
@@ -189,7 +189,7 @@ local function FilterAura(element, unit, data)
 	if element.onlyShowPlayer then
 		return data.isPlayerAura and (element.type ~= nil)
 	end
-	
+
 	if data.type == "heal" or data.type == "buff" or data.type == true then
 		return data.isPlayerAura
 	end
@@ -223,7 +223,7 @@ local function ProcessData(element, unit, data)
 	if (not data) then return end
 
 	data.isPlayerAura = data.sourceUnit and (UnitIsUnit("player", data.sourceUnit) or UnitIsOwnerOrControllerOfUnit("player", data.sourceUnit))
-	
+
 	if data.sourceUnit == "player" then
 		data.sourceClass = class
 		data.type = element.spells[data.spellId]
@@ -251,7 +251,7 @@ local function ProcessData(element, unit, data)
 end
 
 local function UpdateAuras(self, event, unit, info)
-	if (self.unit ~= unit) then return end
+	if ((self.__unit or self.unit) ~= unit) then return end
 
 	local isFullUpdate = (not info) or info.isFullUpdate
 
@@ -377,7 +377,7 @@ local function Path(self, ...)
 end
 
 local function ForceUpdate(element)
-	return Path(element.__owner, "ForceUpdate", element.__owner.unit)
+	return Path(element.__owner, "ForceUpdate", element.__owner.__unit or element.__owner.unit)
 end
 
 local function Enable(self)
